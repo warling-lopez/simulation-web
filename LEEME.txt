@@ -1,0 +1,18 @@
+SIMULACIÓN · versión web (escritorio)
+Exportada el 18 dic 2026 con Godot 4.7.2 (renderizador Compatibility / WebGL 2) desde ~/Documents/GSM/Simulacion, preset «Web completo escritorio».
+
+CÓMO JUGAR
+1. Doble clic en «Jugar en el navegador.command» (la primera vez macOS puede pedir permiso: clic derecho → Abrir).
+2. Se abre el navegador en http://127.0.0.1:8800. Haz clic en la ventana del juego para capturar el ratón.
+   No funciona abriendo index.html con doble clic: el motor necesita un servidor HTTP.
+
+PARA PUBLICARLA EN UNA WEB
+Sube todos los archivos de esta carpeta (index.html, index.js, index.wasm, index.pck y los iconos/worklets) a cualquier hosting estático
+(itch.io, GitHub Pages, Netlify…). No hace falta configurar cabeceras especiales: está exportada sin hilos.
+
+LIMITACIONES CONOCIDAS (ver referencias/umbral/INFORME_UMBRAL.md en el proyecto)
+- Pensada para ordenador: las texturas van sin compresión ETC2/ASTC, así que en móviles puede pesar más o no cargar.
+  Para móviles: en Godot activa Proyecto → Configuración → Rendering → Textures → VRAM Compression → Import ETC2 ASTC y exporta con el preset «Web».
+- En el renderizador web los pinos y algunos árboles pueden verse negros (pendiente de corregir).
+- Las voces con IA necesitan el servidor local de IA; sin él, los diálogos se leen en pantalla («Guion sin conexión»).
+- Pesa unos 160 MB (motor 40 MB + datos 121 MB).
